@@ -3,5 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+  // Relative base so the build works on GitHub Pages project sites (/<repo>/)
+  base: "./",
   plugins: [react(), tailwindcss()],
 });

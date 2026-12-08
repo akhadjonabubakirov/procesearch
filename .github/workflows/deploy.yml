@@ -25,7 +25,10 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run workflow tests
-        run: npm test
+        run: |
+          npm test 2>&1 | tee /tmp/test.log
+          cat /tmp/test.log >> "$GITHUB_STEP_SUMMARY"
+          exit ${PIPESTATUS[0]}
       - name: Build for production
         run: npm run build
       - uses: actions/upload-pages-artifact@v3

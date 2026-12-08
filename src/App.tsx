@@ -250,7 +250,7 @@ const STATUS_STYLE: Record<Status, string> = {
 function fmtDate(s: string) { return s ? s.slice(5).replace("-", "/") : ""; }
 function todayStr() { return new Date().toISOString().slice(0, 10); }
 
-function nextKey(tasks: Task[]) { const max = tasks.reduce((m, t) => Math.max(m, parseInt(t.key.replace("RF-", ""), 10) || 0), 99); return `RF-${max + 1}`; }
+function nextKey(tasks: Task[]) { const max = tasks.reduce((m, t) => Math.max(m, parseInt(t.key.replace("RF-", ""), 10) || 0), 100); return `RF-${max + 1}`; }
 function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
 
 /* ------------------------------------------------------------------ */

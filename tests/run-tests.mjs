@@ -71,7 +71,7 @@ const pct = (n, d) => (d === 0 ? 0 : Math.round((n / d) * 100));
 check("pct handles empty denominator", pct(3, 0) === 0);
 check("pct computes completion", pct(4, 16) === 25);
 
-const nextKeyFrom = (keys) => `RF-${keys.reduce((m, k) => Math.max(m, parseInt(k.replace("RF-", ""), 10) || 0), 99) + 1}`;
+const nextKeyFrom = (keys) => `RF-${keys.reduce((m, k) => Math.max(m, parseInt(k.replace("RF-", ""), 10) || 0), 100) + 1}`;
 check("nextKey seeds from RF-101", nextKeyFrom([]) === "RF-101");
 check("nextKey increments past existing", nextKeyFrom(["RF-101", "RF-107"]) === "RF-108");
 check("nextKey ignores malformed keys", nextKeyFrom(["garbage"]) === "RF-101");
